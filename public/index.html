@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Complaint — Police Digital Complaint System</title>
+  <meta name="description" content="File a complaint at the police station digitally. Fast, secure, and paperless complaint registration system." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══ HEADER ═══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="header-brand">
+      <div class="header-emblem">🚔</div>
+      <div class="header-text">
+        <div class="station-name">City Police Station</div>
+        <div class="system-title">Digital Complaint System</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="nav-link active" id="nav-new">
+        <span class="icon">📝</span>
+        <span>New Complaint</span>
+      </a>
+      <a href="history.html" class="nav-link" id="nav-history">
+        <span class="icon">📋</span>
+        <span>Complaint History</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ TOAST CONTAINER ══════════════════════════════════ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══ PAGE HERO ════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Register <span>New Complaint</span></h1>
+    <p>Fill in all the details below. All fields marked with <span style="color:var(--gold)">★</span> are mandatory.</p>
+    <div class="complaint-id-badge" id="complaintIdDisplay">
+      <span class="dot"></span>
+      <span id="complaintIdText">Generating ID…</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAIN CONTENT ═════════════════════════════════════ -->
+<main style="padding: 32px 0 60px; position: relative; z-index: 1;">
+  <div class="container">
+    <form id="complaintForm" novalidate>
+
+      <!-- Personal Details -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div class="card-icon">👤</div>
+          <div>
+            <h2>Complainant Details</h2>
+            <p>Personal information of the person filing the complaint</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <!-- Name -->
+          <div class="field">
+            <label for="name">Full Name <span class="req">★</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Ramesh Kumar Sharma"
+              autocomplete="name"
+              maxlength="100"
+            />
+            <span class="error-msg" id="name-error">⚠ Full name is required.</span>
+          </div>
+
+          <!-- Age -->
+          <div class="field">
+            <label for="age">Age <span class="req">★</span></label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="e.g. 35"
+              min="1"
+              max="120"
+            />
+            <span class="error-msg" id="age-error">⚠ Enter a valid age (1–120).</span>
+          </div>
+
+          <!-- Mobile -->
+          <div class="field">
+            <label for="mobile">Mobile Number <span class="req">★</span></label>
+            <input
+              type="tel"
+              id="mobile"
+              name="mobile"
+              placeholder="10-digit mobile number"
+              maxlength="10"
+              inputmode="numeric"
+            />
+            <span class="field-hint">Used to send acknowledgement via WhatsApp</span>
+            <span class="error-msg" id="mobile-error">⚠ Enter a valid 10-digit mobile number.</span>
+          </div>
+
+          <!-- Aadhar -->
+          <div class="field">
+            <label for="aadhar">Aadhar Number <span class="req">★</span></label>
+            <input
+              type="text"
+              id="aadhar"
+              name="aadhar"
+              placeholder="12-digit Aadhar number"
+              maxlength="14"
+              inputmode="numeric"
+            />
+            <span class="field-hint">Will be partially masked in acknowledgement</span>
+            <span class="error-msg" id="aadhar-error">⚠ Enter a valid 12-digit Aadhar number.</span>
+          </div>
+
+          <!-- Address -->
+          <div class="field span-2">
+            <label for="address">Full Address <span class="req">★</span></label>
+            <textarea
+              id="address"
+              name="address"
+              placeholder="House/Flat No., Street, Area, City, State, PIN Code"
+              rows="3"
+              maxlength="500"
+            ></textarea>
+            <span class="error-msg" id="address-error">⚠ Address is required.</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Complaint Details -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div class="card-icon">📄</div>
+          <div>
+            <h2>Complaint Details</h2>
+            <p>Describe the incident or complaint clearly and in detail</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="complaint">Complaint Description <span class="req">★</span></label>
+            <textarea
+              id="complaint"
+              name="complaint"
+              placeholder="Describe the complaint in detail — include date, time, location, and any relevant information about the incident..."
+              rows="7"
+              maxlength="3000"
+            ></textarea>
+            <div class="flex items-center justify-between mt-4">
+              <span class="error-msg" id="complaint-error">⚠ Complaint description is required (min 20 characters).</span>
+              <span class="text-sm text-muted" id="charCount">0 / 3000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button type="button" class="btn btn-secondary" id="clearBtn">
+          🗑 Clear Form
+        </button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          ✅ Register Complaint
+        </button>
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<!-- ═══ ACKNOWLEDGEMENT MODAL ════════════════════════════ -->
+<div class="modal-overlay" id="ackModal" role="dialog" aria-modal="true" aria-labelledby="ackModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="ackModalTitle">✅ Complaint Registered</h2>
+        <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">
+          Review the acknowledgement form below
+        </p>
+      </div>
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Acknowledgement Form -->
+      <div class="ack-form" id="ackFormContent">
+
+        <!-- Official Police Letterhead -->
+        <div class="ack-letterhead">
+          <div class="emblem-circle" title="Police Department">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f1c40f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="3"/>
+              <path d="M12 8v1m0 4v1m-3-3h1m4 0h1"/>
+            </svg>
+          </div>
+          <div class="org-info">
+            <div class="ack-dept-title">TAMIL NADU POLICE DEPARTMENT · GOVERNMENT OF INDIA</div>
+            <h3>CITY CENTRAL POLICE STATION</h3>
+            <p>Crime Records &amp; Digital Citizen Services Bureau · Law &amp; Order Division</p>
+          </div>
+          <div class="ack-seal-top">
+            <span class="seal-badge">DCR VERIFIED</span>
+          </div>
+        </div>
+
+        <div class="ack-form-body">
+          <!-- Document Title -->
+          <div class="ack-doc-header">
+            <div class="ack-title">POLICE COMPLAINT REGISTRATION &amp; ACKNOWLEDGEMENT RECEIPT</div>
+            <div class="ack-subtitle">FORM DCR-1 · Issued under Section 154 / 155 Cr.P.C. &amp; Information Technology Act</div>
+          </div>
+
+          <!-- Section 1: Registration Summary Bar -->
+          <div class="ack-summary-bar">
+            <div class="summary-col">
+              <span class="s-label">COMPLAINT ID</span>
+              <strong class="s-val id-val" id="ack-id">—</strong>
+            </div>
+            <div class="summary-col">
+              <span class="s-label">DATE &amp; TIME FILED</span>
+              <strong class="s-val" id="ack-datetime">—</strong>
+            </div>
+            <div class="summary-col">
+              <span class="s-label">POLICE STATION</span>
+              <span class="s-val">City Police Station (Div I)</span>
+            </div>
+            <div class="summary-col">
+              <span class="s-label">REGISTRATION STATUS</span>
+              <span class="ack-status-tag" id="ack-status-tag">✅ REGISTERED &amp; RECORDED</span>
+            </div>
+          </div>
+
+          <!-- Section 2: Complainant Details -->
+          <div class="ack-section-block">
+            <div class="ack-section-title">
+              <span class="sec-num">1</span>
+              <span>COMPLAINANT PARTICULARS</span>
+            </div>
+            <div class="ack-details-grid">
+              <div class="ack-detail-row">
+                <div class="ack-detail-label">Full Name of Complainant</div>
+                <div class="ack-detail-value fw-bold" id="ack-name">—</div>
+              </div>
+              <div class="ack-detail-row">
+                <div class="ack-detail-label">Age / Gender</div>
+                <div class="ack-detail-value" id="ack-age">—</div>
+              </div>
+              <div class="ack-detail-row">
+                <div class="ack-detail-label">Contact Mobile Number</div>
+                <div class="ack-detail-value" id="ack-mobile">—</div>
+              </div>
+              <div class="ack-detail-row">
+                <div class="ack-detail-label">Aadhar Card Number</div>
+                <div class="ack-detail-value" id="ack-aadhar">—</div>
+              </div>
+              <div class="ack-detail-row full">
+                <div class="ack-detail-label">Permanent / Residential Address</div>
+                <div class="ack-detail-value" id="ack-address">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Complaint Description -->
+          <div class="ack-section-block">
+            <div class="ack-section-title">
+              <span class="sec-num">2</span>
+              <span>COMPLAINT DETAILS / STATEMENT GIVEN BY COMPLAINANT</span>
+            </div>
+            <div class="ack-complaint-box">
+              <div class="complaint-header-meta">
+                <span>Statement recorded in the Station Digital Register:</span>
+              </div>
+              <div class="complaint-text" id="ack-complaint">—</div>
+            </div>
+          </div>
+
+          <!-- Section 4: Confirmation of Acknowledgement -->
+          <div class="ack-section-block">
+            <div class="ack-section-title">
+              <span class="sec-num">3</span>
+              <span>OFFICIAL CONFIRMATION &amp; ACKNOWLEDGEMENT OF RECEIPT</span>
+            </div>
+            <div class="ack-acknowledgement-card">
+              <div class="ack-statement-lead">
+                <strong>CERTIFICATE OF REGISTRATION &amp; ENTRY:</strong>
+              </div>
+              <p class="ack-statement-p" id="ack-statement">
+                <!-- filled by JS -->
+              </p>
+              <div class="ack-guidelines">
+                <div class="guide-title">Important Legal &amp; Procedural Notice:</div>
+                <ul>
+                  <li>This receipt is an official acknowledgment that your complaint has been admitted into the Daily Station Register.</li>
+                  <li>The matter is forwarded to the Station House Officer (SHO) for preliminary enquiry and assignment to an Investigating Officer (I.O.).</li>
+                  <li>Automated status updates will be transmitted via SMS / WhatsApp to registered mobile: <strong id="ack-confirm-mobile">—</strong>.</li>
+                  <li>Please retain this receipt and quote Complaint ID <strong id="ack-confirm-id">—</strong> in all correspondence, station visits, and legal proceedings.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Official Endorsement, Stamp & Signature -->
+          <div class="ack-section-block ack-verification-block">
+            <div class="ack-verification-grid">
+              <!-- Left: Barcode & Digital Verification info -->
+              <div class="verif-left">
+                <div class="barcode-box">
+                  <div class="barcode-lines" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="barcode-text" id="ack-barcode-text">CMP-20260916-0001</div>
+                </div>
+                <div class="digital-cert-text">
+                  <span class="cert-icon">🔒</span>
+                  <span>Digitally Certified Record · Valid without physical signature under Sec 65B Indian Evidence Act / BSA.</span>
+                </div>
+              </div>
+
+              <!-- Center: Official Round Police Seal Stamp -->
+              <div class="verif-center">
+                <div class="official-stamp">
+                  <div class="stamp-inner">
+                    <div class="stamp-org">CITY POLICE STATION</div>
+                    <div class="stamp-star">★ ★ ★</div>
+                    <div class="stamp-status">ACKNOWLEDGED</div>
+                    <div class="stamp-date" id="ack-stamp-date">—</div>
+                    <div class="stamp-sub">OFFICIAL SEAL</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Signatures -->
+              <div class="verif-right">
+                <div class="sig-space">
+                  <div class="sig-line"></div>
+                  <p class="sig-title">Complainant Signature / Impression</p>
+                </div>
+                <div class="officer-sig-box">
+                  <div class="digital-badge">DIGITALLY VERIFIED</div>
+                  <strong>Station House Officer (SHO)</strong>
+                  <p>City Police Station, Division I</p>
+                  <span class="sho-date" id="ack-sho-date">Date: —</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="modal-actions">
+        <button class="btn btn-secondary btn-sm" id="printBtn">🖨 Print / Save PDF</button>
+        <button class="btn btn-primary btn-sm" id="downloadPdfBtn">📥 Download PDF</button>
+        <button class="btn btn-whatsapp btn-sm" id="whatsappBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Send via WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="html2pdf.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
